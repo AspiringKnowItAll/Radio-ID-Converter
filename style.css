@@ -4,7 +4,7 @@
 */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --page-bg: #edf3f8;
   --card-bg: #ffffff;
   --text: #09265a;
@@ -421,6 +421,7 @@ input[aria-invalid="true"] {
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --page-bg: #0b1526;
     --card-bg: #13233a;
     --text: #f0f6fc;
