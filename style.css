@@ -5,21 +5,21 @@
 
 :root {
   color-scheme: light dark;
-  --page-bg: #f3f5f7;
+  --page-bg: #edf3f8;
   --card-bg: #ffffff;
-  --text: #18202a;
-  --muted: #66717f;
-  --border: #d5dbe2;
-  --soft-bg: #f7f9fb;
-  --accent: #1959a6;
-  --accent-hover: #12467f;
+  --text: #09265a;
+  --muted: #506278;
+  --border: #cbd9e3;
+  --soft-bg: #f0f7f8;
+  --accent: #00766f;
+  --accent-hover: #005e58;
   --accent-text: #ffffff;
   --error: #a32929;
   --error-bg: #fff0f0;
   --warning: #775300;
   --warning-bg: #fff7dc;
-  --focus-ring: rgba(25, 89, 166, 0.24);
-  --shadow: 0 14px 40px rgba(22, 34, 48, 0.10);
+  --focus-ring: rgba(0, 118, 111, 0.35);
+  --shadow: 0 14px 40px rgba(9, 38, 90, 0.12);
 }
 
 * {
@@ -64,6 +64,23 @@ button {
 
 .page-header {
   margin-bottom: 30px;
+}
+
+.brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+}
+
+.brand-title {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -372,6 +389,15 @@ input[aria-invalid="true"] {
     margin-bottom: 24px;
   }
 
+  .brand-heading {
+    gap: 12px;
+  }
+
+  .site-icon {
+    width: 48px;
+    height: 48px;
+  }
+
   .segment {
     min-height: 46px;
   }
@@ -395,20 +421,20 @@ input[aria-invalid="true"] {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page-bg: #101418;
-    --card-bg: #171c21;
-    --text: #edf1f5;
-    --muted: #a6b0bb;
-    --border: #333c46;
-    --soft-bg: #1d232a;
-    --accent: #70a8e8;
-    --accent-hover: #8ab8ec;
-    --accent-text: #0c1b2c;
+    --page-bg: #0b1526;
+    --card-bg: #13233a;
+    --text: #f0f6fc;
+    --muted: #aebed0;
+    --border: #384b65;
+    --soft-bg: #192d44;
+    --accent: #18d9c4;
+    --accent-hover: #4ae5d4;
+    --accent-text: #082653;
     --error: #ff9a9a;
     --error-bg: #341d1d;
     --warning: #f0ce72;
     --warning-bg: #302918;
-    --focus-ring: rgba(112, 168, 232, 0.28);
+    --focus-ring: rgba(24, 217, 196, 0.38);
     --shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
   }
 }
