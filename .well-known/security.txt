@@ -1,0 +1,4 @@
+Contact: https://github.com/AspiringKnowItAll/Radio-ID-Converter/security/advisories/new
+Expires: 2027-11-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://radioidconverter.net/.well-known/security.txt
