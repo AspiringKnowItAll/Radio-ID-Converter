@@ -12,13 +12,29 @@
   <title>Motorola Radio ID / IP Converter</title>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <meta name="color-scheme" content="light dark">
-  <script src="script.js?v=20261129-2"></script>
-  <link rel="stylesheet" href="style.css?v=20261129-2">
+  <meta name="darkreader-lock">
+  <script src="script.js?v=20261129-3"></script>
+  <link rel="stylesheet" href="style.css?v=20261129-3">
 </head>
 <body>
   <main class="page-shell">
     <section class="converter-card" aria-labelledby="page-title">
       <header class="page-header">
+        <fieldset class="theme-switch" id="theme-switch" hidden>
+          <legend class="visually-hidden">Color theme</legend>
+          <input class="theme-option visually-hidden" type="radio" name="site-theme" id="theme-auto" value="auto" aria-label="Automatic — follow system theme" checked>
+          <label class="theme-choice" for="theme-auto" title="Automatic — follow system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          </label>
+          <input class="theme-option visually-hidden" type="radio" name="site-theme" id="theme-dark" value="dark" aria-label="Dark theme">
+          <label class="theme-choice" for="theme-dark" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+          </label>
+          <input class="theme-option visually-hidden" type="radio" name="site-theme" id="theme-light" value="light" aria-label="Light theme">
+          <label class="theme-choice" for="theme-light" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+          </label>
+        </fieldset>
         <div class="brand-heading">
           <img class="site-icon" src="/favicon.ico" width="64" height="64" alt="">
           <div class="brand-title">

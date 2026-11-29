@@ -5,16 +5,69 @@
 
 "use strict";
 
-// Declare the active native theme before the document body is parsed.
+// Resolve the user's theme before the document body is parsed.
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeStorageKey = "radioidconverter-theme";
+const validThemeModes = ["auto", "dark", "light"];
+
+function readThemeMode() {
+  try {
+    const saved = window.localStorage.getItem(themeStorageKey);
+    return validThemeModes.includes(saved) ? saved : "auto";
+  } catch (error) {
+    return "auto";
+  }
+}
+
+let themeMode = readThemeMode();
 
 function syncColorScheme() {
-  colorSchemeMeta.content = themePreference.matches ? "dark" : "light";
+  const active = themeMode === "auto"
+    ? (themePreference.matches ? "dark" : "light")
+    : themeMode;
+  document.documentElement.dataset.theme = active;
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = active;
+  }
+}
+
+function selectThemeMode(mode) {
+  if (!validThemeModes.includes(mode)) {
+    return;
+  }
+  themeMode = mode;
+  try {
+    window.localStorage.setItem(themeStorageKey, mode);
+  } catch (error) {
+    // Theme selection still works when storage is unavailable.
+  }
+  syncColorScheme();
 }
 
 syncColorScheme();
-themePreference.addEventListener("change", syncColorScheme);
+if (typeof themePreference.addEventListener === "function") {
+  themePreference.addEventListener("change", syncColorScheme);
+} else if (typeof themePreference.addListener === "function") {
+  themePreference.addListener(syncColorScheme);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const themeSwitch = document.getElementById("theme-switch");
+  if (!themeSwitch) {
+    return;
+  }
+  const options = themeSwitch.querySelectorAll('input[name="site-theme"]');
+  options.forEach(function (option) {
+    option.checked = option.value === themeMode;
+    option.addEventListener("change", function () {
+      if (option.checked) {
+        selectThemeMode(option.value);
+      }
+    });
+  });
+  themeSwitch.hidden = false;
+});
 
 // Initialize the converter after its elements have been parsed.
 document.addEventListener("DOMContentLoaded", function () {
